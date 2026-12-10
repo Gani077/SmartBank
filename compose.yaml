@@ -1,0 +1,30 @@
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: smartbank_db
+      MYSQL_USER: smartbank_user
+      MYSQL_PASSWORD: ${SMARTBANK_DB_PASSWORD:?Set SMARTBANK_DB_PASSWORD}
+      MYSQL_RANDOM_ROOT_PASSWORD: 'yes'
+    volumes:
+      - smartbank-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+  app:
+    build: .
+    ports: ['127.0.0.1:8080:8080']
+    environment:
+      SMARTBANK_DB_URL: jdbc:mysql://db:3306/smartbank_db?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true
+      SMARTBANK_DB_PASSWORD: ${SMARTBANK_DB_PASSWORD:?Set SMARTBANK_DB_PASSWORD}
+      SMARTBANK_JWT_SECRET: ${SMARTBANK_JWT_SECRET:?Set SMARTBANK_JWT_SECRET}
+      SMARTBANK_ADMIN_EMAIL: ${SMARTBANK_ADMIN_EMAIL:-}
+      SMARTBANK_ADMIN_PASSWORD: ${SMARTBANK_ADMIN_PASSWORD:-}
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: 'no'
+volumes:
+  smartbank-data:

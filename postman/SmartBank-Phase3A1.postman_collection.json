@@ -1,0 +1,45 @@
+{
+  "info": {
+    "name": "SmartBank Phase 3A.1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "First permanent SmartBank liveness endpoint. Local only."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Backend status",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/v1/status"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));",
+              "pm.test('SmartBank liveness', () => {",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.application).to.eql('SmartBank');",
+              "  pm.expect(body.status).to.eql('UP');",
+              "  pm.expect(body.mode).to.eql('SIMULATION');",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+.git
+**/target
+**/node_modules
+**/dist
+backend/src/main/resources/static
+**/.env*
+**/*.log
+**/*.pem
+**/*.key

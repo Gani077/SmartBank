@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: smartbank-backend
+  datasource:
+    url: "${SMARTBANK_DB_URL:jdbc:mysql://localhost:3306/smartbank_db?connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true}"
+    username: ${SMARTBANK_DB_USER:smartbank_user}
+    password: ${SMARTBANK_DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+      connection-timeout: 5000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  flyway:
+    enabled: true
+    locations: ${SMARTBANK_MIGRATION_LOCATIONS:classpath:db/migration}
+    clean-disabled: true
+    baseline-on-migrate: false
+  sql:
+    init:
+      mode: never
+server:
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  port: ${PORT:${SERVER_PORT:8080}}
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
+    include-exception: false
+
+smartbank:
+  jwt:
+    secret: ${SMARTBANK_JWT_SECRET}

@@ -1,0 +1,37 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+application-local.yml
+# Java / Maven / IDE
+**/target/
+**/bin/
+*.class
+.metadata/
+.classpath
+.project
+.settings/
+.idea/
+*.iml
+# Frontend and logs
+node_modules/
+dist/
+coverage/
+*.log
+# OS
+.DS_Store
+Thumbs.db
+# Generated UI bundle, recreated by the local script or Docker build
+backend/src/main/resources/static/
+# Private learning material / local notes (not needed for the portfolio repository)
+docs/syllabus-coverage.xlsx
+docs/environment-inventory.md
+docs/roadmap.md
+docs/progress-tracker.md
+docs/interview-questions.md
+learning-labs/
+*.sql.bak
+*.dump
+*.zip

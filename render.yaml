@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: smartbank-portfolio
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/v1/status
+    envVars:
+      - key: SERVER_ADDRESS
+        value: 0.0.0.0
+      - key: SMARTBANK_PUBLIC_DEMO
+        value: 'true'
+      - key: SMARTBANK_MIGRATION_LOCATIONS
+        value: classpath:db/postgresql
+      - key: SMARTBANK_DB_URL
+        sync: false
+      - key: SMARTBANK_DB_USER
+        sync: false
+      - key: SMARTBANK_DB_PASSWORD
+        sync: false
+      - key: SMARTBANK_JWT_SECRET
+        sync: false
+      - key: SMARTBANK_ADMIN_EMAIL
+        sync: false
+      - key: SMARTBANK_ADMIN_PASSWORD
+        sync: false
